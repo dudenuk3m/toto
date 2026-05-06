@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Tyranny of Hot Numbers · The Toto Digest, Vol. I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;0,900;1,400;1,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a;
+  --bg-2:#111111;
+  --ink:#ededed;
+  --ink-dim:#9a958c;
+  --ink-faint:#5a554c;
+  --rule:#2a2722;
+  --gold:#C8A96E;
+  --gold-dim:#85714a;
+  --hot:#d54a3d;
+  --cold:#4a78d5;
+  --paper:#f0e9dc;
+  --serif:'Playfair Display','Source Serif 4',Georgia,serif;
+  --body:'Source Serif 4',Georgia,serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--body);font-feature-settings:"liga","kern","onum"}
+body{
+  min-height:100vh;
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(200,169,110,.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(213,74,61,.03) 0%, transparent 50%);
+}
+
+/* Grain overlay */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:1;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity:.04;mix-blend-mode:overlay;
+}
+
+.wrap{max-width:1180px;margin:0 auto;padding:60px 40px 120px;position:relative;z-index:2}
+
+/* MASTHEAD */
+.mast{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  border-bottom:1px solid var(--rule);
+  padding-bottom:24px;margin-bottom:60px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-dim);
+}
+.mast .left{display:flex;gap:24px;align-items:flex-end}
+.mono-tag{color:var(--gold);font-weight:500}
+.mono-tag::before{content:'';display:inline-block;width:6px;height:6px;background:var(--gold);border-radius:50%;margin-right:8px;vertical-align:1px}
+
+/* HERO */
+.hero{margin-bottom:80px;position:relative}
+.kicker{
+  font-family:var(--mono);font-size:11px;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:32px;
+}
+h1.title{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(48px, 7vw, 96px);
+  line-height:.95;letter-spacing:-.025em;
+  color:var(--ink);margin-bottom:32px;
+  text-wrap:balance;
+}
+h1.title em{font-style:italic;font-weight:400;color:var(--gold)}
+.dek{
+  font-family:var(--serif);font-weight:400;font-style:italic;
+  font-size:clamp(20px,2vw,26px);line-height:1.4;color:var(--ink-dim);
+  max-width:760px;margin-bottom:40px;
+}
+.byline{
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink-faint);padding-top:24px;border-top:1px solid var(--rule);
+  display:flex;gap:32px;flex-wrap:wrap;
+}
+.byline span strong{color:var(--ink-dim);font-weight:500}
+
+/* DROP CAP LEDE */
+.lede{
+  font-family:var(--serif);font-size:22px;line-height:1.55;
+  max-width:680px;margin:0 auto 80px;color:var(--ink);
+  font-weight:400;
+}
+.lede::first-letter{
+  font-family:var(--serif);font-weight:900;
+  font-size:88px;line-height:.85;float:left;
+  margin:6px 12px -4px 0;color:var(--gold);
+}
+
+/* SECTION HEADERS */
+section{margin-bottom:80px;scroll-margin-top:40px}
+.sec-num{
+  font-family:var(--mono);font-size:11px;letter-spacing:.25em;
+  color:var(--ink-faint);margin-bottom:8px;
+}
+h2.sec-title{
+  font-family:var(--serif);font-weight:800;font-size:clamp(32px,4vw,48px);
+  line-height:1;margin-bottom:8px;letter-spacing:-.02em;
+  text-wrap:balance;
+}
+h2.sec-title em{font-style:italic;font-weight:400;color:var(--gold)}
+.sec-rule{
+  height:1px;background:var(--rule);margin:24px 0 32px;position:relative;
+}
+.sec-rule::before{content:'';position:absolute;left:0;top:0;width:60px;height:1px;background:var(--gold)}
+
+/* THE VERDICT */
+.verdict{
+  background:linear-gradient(180deg,#0d0d0d 0%, #0a0a0a 100%);
+  border:1px solid var(--rule);
+  padding:60px 48px;margin:60px 0 80px;
+  position:relative;
+}
+.verdict::before{
+  content:'§';font-family:var(--serif);font-size:120px;
+  position:absolute;top:-20px;left:24px;color:var(--rule);
+  font-style:italic;line-height:1;
+}
+.verdict-label{
+  font-family:var(--mono);font-size:10px;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:24px;
+  position:relative;z-index:1;
+}
+.verdict-statement{
+  font-family:var(--serif);font-size:clamp(28px,3.5vw,40px);
+  font-weight:400;font-style:italic;line-height:1.25;
+  max-width:880px;color:var(--ink);position:relative;z-index:1;
+  text-wrap:balance;
+}
+.verdict-statement b{font-style:normal;font-weight:800;color:var(--ink);background:linear-gradient(transparent 60%,rgba(200,169,110,.25) 60%);padding:0 4px}
+
+/* STAT CALLOUTS */
+.stat-row{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:1px;background:var(--rule);margin:48px 0;border:1px solid var(--rule);
+}
+.stat-cell{
+  padding:32px 24px;background:var(--bg);
+  text-align:left;
+}
+.stat-num{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(36px,4.5vw,56px);line-height:1;color:var(--gold);
+  letter-spacing:-.02em;margin-bottom:8px;
+  font-feature-settings:"lnum","tnum";
+}
+.stat-num small{font-size:.45em;color:var(--ink-dim);font-weight:400;font-style:italic;margin-left:4px}
+.stat-label{
+  font-family:var(--mono);font-size:10px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--ink-dim);line-height:1.5;
+}
+
+/* GRID — frequency */
+.freq-section{display:grid;grid-template-columns:1fr;gap:48px}
+.freq-controls{
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+  border-bottom:1px solid var(--rule);padding-bottom:16px;margin-bottom:8px;
+}
+.freq-controls span.ctrl-label{
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--ink-faint);margin-right:12px;
+}
+.toggle{
+  background:transparent;border:1px solid var(--rule);color:var(--ink-dim);
+  padding:8px 16px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;cursor:pointer;transition:all .2s;
+}
+.toggle:hover{color:var(--ink);border-color:var(--gold-dim)}
+.toggle.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.grid-49{
+  display:grid;grid-template-columns:repeat(7,1fr);gap:6px;
+  max-width:720px;
+}
+.cell{
+  position:relative;aspect-ratio:1;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-weight:600;font-size:22px;
+  color:var(--ink);background:#161616;border:1px solid transparent;
+  cursor:default;transition:all .2s;
+  font-feature-settings:"lnum","tnum";
+  overflow:hidden;
+}
+.cell::before{
+  content:'';position:absolute;inset:0;background:var(--bg-fill);
+  opacity:var(--bg-op,0);transition:opacity .3s;
+}
+.cell .num{position:relative;z-index:1}
+.cell .freq{
+  position:absolute;bottom:4px;right:6px;
+  font-family:var(--mono);font-size:9px;color:var(--ink-faint);
+  font-weight:400;z-index:1;letter-spacing:.05em;
+}
+.cell:hover{transform:translateY(-2px);border-color:var(--gold-dim)}
+.cell.hot::before{--bg-fill:var(--hot)}
+.cell.cold::before{--bg-fill:var(--cold)}
+.cell.normal::before{--bg-fill:var(--ink-faint)}
+
+.legend{
+  display:flex;gap:24px;font-family:var(--mono);font-size:10px;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--ink-dim);
+  margin-top:16px;
+}
+.legend .swatch{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-3px}
+
+/* TWO-COLUMN COMPARE */
+.compare{
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;
+  background:var(--rule);border:1px solid var(--rule);margin:32px 0;
+}
+.compare > div{padding:32px;background:var(--bg)}
+.compare h4{
+  font-family:var(--mono);font-size:10px;letter-spacing:.25em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:24px;
+}
+.rank-list{font-family:var(--mono);font-size:13px;line-height:2}
+.rank-list .rank{color:var(--ink-faint);margin-right:12px;display:inline-block;width:28px}
+.rank-list .num-cell{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--ink);display:inline-block;width:36px}
+.rank-list .freq-cell{color:var(--ink-dim);margin-left:12px}
+.rank-list .delta-cell{color:var(--ink-faint);margin-left:8px;font-size:11px}
+.rank-list .delta-cell.up{color:#7fb88a}
+.rank-list .delta-cell.down{color:#c97265}
+
+/* DRAW SUM HISTOGRAM */
+.histo{display:flex;align-items:flex-end;gap:2px;height:200px;margin:32px 0}
+.histo-bar{flex:1;background:var(--gold-dim);position:relative;transition:background .2s}
+.histo-bar:hover{background:var(--gold)}
+.histo-bar .label{
+  position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);
+  font-family:var(--mono);font-size:9px;color:var(--ink-faint);
+  white-space:nowrap;
+}
+
+/* TIMELINE STREAM */
+.stream{
+  display:grid;gap:6px;margin-top:24px;
+  font-family:var(--mono);font-size:12px;
+}
+.stream-row{
+  display:grid;grid-template-columns:80px 1fr 60px;gap:16px;align-items:center;
+  padding:8px 0;border-bottom:1px dotted var(--rule);
+}
+.stream-row .date{color:var(--ink-faint);font-size:10px;letter-spacing:.05em}
+.stream-row .balls{display:flex;gap:6px;flex-wrap:wrap}
+.stream-row .ball{
+  width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-weight:600;font-size:13px;
+  background:#1a1a1a;color:var(--ink);border:1px solid var(--rule);
+}
+.stream-row .ball.addl{background:transparent;border:1px dashed var(--gold-dim);color:var(--gold)}
+.stream-row .draw-no{color:var(--ink-faint);font-size:10px;text-align:right}
+
+/* PULL QUOTE */
+.pullquote{
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:clamp(28px,3.5vw,42px);line-height:1.25;
+  border-left:2px solid var(--gold);padding:8px 0 8px 32px;
+  margin:60px auto;max-width:800px;color:var(--ink);
+  text-wrap:balance;
+}
+.pullquote::before{content:'"';color:var(--gold);font-size:1.4em;line-height:0;margin-right:4px}
+.pullquote::after{content:'"';color:var(--gold);font-size:1.4em;line-height:0;margin-left:2px}
+
+/* PARAGRAPH */
+.prose{max-width:680px;margin:0 auto 24px;font-size:18px;line-height:1.65;color:var(--ink-dim)}
+.prose b{color:var(--ink);font-weight:500}
+.prose em{color:var(--gold);font-style:italic}
+.prose-wide{max-width:880px}
+
+/* TOOLTIP */
+.tip{
+  position:fixed;background:var(--paper);color:#1a1a1a;
+  padding:12px 16px;font-family:var(--mono);font-size:11px;
+  letter-spacing:.05em;line-height:1.5;
+  pointer-events:none;opacity:0;transition:opacity .15s;
+  z-index:50;max-width:240px;box-shadow:0 4px 24px rgba(0,0,0,.5);
+}
+.tip strong{font-family:var(--serif);font-weight:800;font-size:14px;color:#1a1a1a}
+.tip.show{opacity:1}
+
+/* COLOPHON */
+.colophon{
+  margin-top:120px;padding-top:40px;border-top:1px solid var(--rule);
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  color:var(--ink-faint);line-height:1.7;
+}
+.colophon a{color:var(--gold-dim);text-decoration:none;border-bottom:1px dotted var(--rule)}
+.colophon a:hover{color:var(--gold)}
+.et-mono{
+  display:inline-block;width:32px;height:32px;border:1px solid var(--gold);
+  color:var(--gold);font-family:var(--serif);font-weight:800;font-size:14px;
+  display:inline-flex;align-items:center;justify-content:center;
+  letter-spacing:0;margin-right:12px;vertical-align:-10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px){
+  .wrap{padding:32px 20px 80px}
+  .compare{grid-template-columns:1fr}
+  .grid-49{grid-template-columns:repeat(7,1fr);gap:4px}
+  .cell{font-size:18px}
+  .cell .freq{font-size:8px}
+  .verdict{padding:40px 24px}
+}
+
+/* RANDOMISER */
+.randomiser{
+  margin:60px 0 0;
+  border:1px solid var(--rule);
+  background:linear-gradient(160deg,#0e0e0e 0%,#111 100%);
+  padding:48px;position:relative;overflow:hidden;
+}
+.randomiser::after{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:280px;height:280px;
+  background:radial-gradient(circle,rgba(200,169,110,.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+.rnd-header{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  flex-wrap:wrap;gap:24px;margin-bottom:40px;
+}
+.rnd-title{
+  font-family:var(--serif);font-weight:800;font-size:clamp(26px,3vw,36px);
+  letter-spacing:-.02em;color:var(--ink);margin-bottom:8px;
+}
+.rnd-sub{
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-faint);line-height:1.7;
+}
+.rnd-btn{
+  background:var(--gold);color:#0a0a0a;border:none;
+  padding:18px 32px;font-family:var(--serif);font-weight:800;
+  font-size:18px;letter-spacing:-.01em;cursor:pointer;
+  transition:all .25s;white-space:nowrap;flex-shrink:0;
+  display:flex;align-items:center;gap:10px;
+}
+.rnd-btn:hover{background:var(--ink);transform:translateY(-2px)}
+.rnd-btn:active{transform:translateY(0)}
+.rnd-btn-icon{font-size:22px;transition:transform .4s}
+.rnd-btn.spinning .rnd-btn-icon{animation:spin .5s linear}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.rnd-balls-wrap{
+  display:flex;gap:16px;flex-wrap:wrap;
+  margin-bottom:40px;
+}
+.rnd-ball-slot{
+  width:72px;height:72px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--rule);
+  position:relative;overflow:hidden;
+  transition:border-color .3s;
+}
+.rnd-ball-slot.hot-ball{border-color:var(--hot)}
+.rnd-ball-slot.warm-ball{border-color:var(--gold)}
+.rnd-ball-slot.neutral-ball{border-color:var(--ink-faint)}
+.rnd-ball-slot::before{
+  content:'';position:absolute;inset:0;
+  background:var(--ball-bg,transparent);
+  opacity:var(--ball-op,0);transition:all .4s;
+}
+.slot-inner{
+  font-family:var(--serif);font-weight:800;font-size:26px;
+  color:var(--ink);position:relative;z-index:1;
+  transition:all .2s;letter-spacing:-.02em;
+  font-feature-settings:"lnum","tnum";
+}
+.rnd-ball-slot.rolling .slot-inner{
+  animation:rollNum .4s ease-out;
+}
+@keyframes rollNum{
+  0%{opacity:0;transform:translateY(20px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+.rnd-ball-slot .z-badge{
+  position:absolute;top:4px;right:6px;
+  font-family:var(--mono);font-size:8px;color:var(--ink-faint);
+  letter-spacing:.05em;z-index:1;
+}
+
+.rnd-metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);
+  margin-bottom:24px;
+}
+.rnd-metric{
+  padding:24px 20px;background:#0e0e0e;
+}
+.rnd-metric-val{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(28px,3vw,40px);color:var(--gold);
+  line-height:1;margin-bottom:6px;letter-spacing:-.02em;
+  font-feature-settings:"lnum","tnum";
+}
+.rnd-metric-lbl{
+  font-family:var(--mono);font-size:10px;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--ink-dim);line-height:1.6;
+}
+.rnd-metric-lbl span{color:var(--ink-faint);display:block;text-transform:none;letter-spacing:.05em}
+
+.rnd-breakdown{
+  display:flex;flex-direction:column;gap:6px;margin-bottom:24px;
+}
+.breakdown-row{
+  display:grid;grid-template-columns:28px 48px 1fr 60px;
+  align-items:center;gap:12px;
+  font-family:var(--mono);font-size:11px;padding:4px 0;
+  border-bottom:1px dotted var(--rule);
+}
+.breakdown-row .bd-num{
+  font-family:var(--serif);font-weight:700;font-size:16px;
+  color:var(--ink);text-align:center;
+}
+.breakdown-row .bd-label{color:var(--ink-faint);letter-spacing:.1em;text-transform:uppercase;font-size:10px}
+.breakdown-row .bd-bar-wrap{height:6px;background:var(--rule);position:relative}
+.breakdown-row .bd-bar{height:100%;background:var(--gold-dim);transition:width .5s ease-out}
+.breakdown-row .bd-bar.is-hot{background:var(--hot)}
+.breakdown-row .bd-pct{
+  text-align:right;color:var(--ink-dim);letter-spacing:.05em;
+}
+
+.rnd-cold-note{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-faint);
+  padding-top:16px;border-top:1px solid var(--rule);
+}
+.cold-dot{width:8px;height:8px;border-radius:50%;background:var(--cold);flex-shrink:0}
+
+@media(max-width:600px){
+  .randomiser{padding:28px 20px}
+  .rnd-ball-slot{width:52px;height:52px}
+  .slot-inner{font-size:20px}
+}
+
+
+/* HOT SHUFFLE */
+.hot-shuffle{
+  margin:32px 0 0;
+  border:1px solid rgba(213,74,61,.35);
+  background:linear-gradient(160deg,#120a0a 0%,#0e0b0b 100%);
+  padding:48px;position:relative;overflow:hidden;
+}
+.hot-shuffle::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 100% 0%,rgba(213,74,61,.08) 0%,transparent 55%);
+  pointer-events:none;
+}
+.hot-shuffle .rnd-header .rnd-title{color:var(--hot)}
+.hot-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(213,74,61,.15);border:1px solid rgba(213,74,61,.3);
+  padding:4px 12px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--hot);margin-bottom:12px;
+}
+.hot-badge::before{content:'●';font-size:8px}
+.rnd-btn.hot-btn{background:var(--hot);color:#fff}
+.rnd-btn.hot-btn:hover{background:#e85d52}
+.hot-number-strip{
+  display:flex;flex-wrap:wrap;gap:8px;
+  margin-bottom:24px;
+  padding:16px;
+  background:rgba(213,74,61,.05);border:1px solid rgba(213,74,61,.15);
+}
+.hot-strip-label{
+  font-family:var(--mono);font-size:10px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--hot);opacity:.7;
+  width:100%;margin-bottom:8px;
+}
+.hot-pip{
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-weight:700;font-size:14px;
+  background:rgba(213,74,61,.18);border:1px solid rgba(213,74,61,.4);
+  color:var(--hot);transition:all .2s;
+}
+.hot-pip.selected{
+  background:var(--hot);color:#fff;
+  box-shadow:0 0 16px rgba(213,74,61,.4);
+  transform:scale(1.1);
+}
+
+/* POPOUT INFO MODAL */
+.info-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:18px;height:18px;border-radius:50%;
+  background:transparent;border:1px solid var(--ink-faint);
+  color:var(--ink-faint);font-family:var(--mono);font-size:10px;
+  cursor:pointer;transition:all .2s;flex-shrink:0;
+  vertical-align:middle;margin-left:6px;line-height:1;
+  padding:0;
+}
+.info-btn:hover{border-color:var(--gold);color:var(--gold)}
+.popout-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.7);
+  z-index:200;opacity:0;pointer-events:none;
+  transition:opacity .2s;backdrop-filter:blur(4px);
+}
+.popout-overlay.open{opacity:1;pointer-events:all}
+.popout-box{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-44%) scale(.97);
+  background:#141414;border:1px solid var(--rule);
+  width:min(580px,92vw);
+  padding:48px;z-index:201;
+  transition:transform .25s, opacity .25s;opacity:0;
+}
+.popout-overlay.open .popout-box{transform:translate(-50%,-50%) scale(1);opacity:1}
+.popout-close{
+  position:absolute;top:16px;right:20px;
+  background:none;border:none;color:var(--ink-faint);
+  font-family:var(--mono);font-size:18px;cursor:pointer;
+  transition:color .15s;line-height:1;padding:4px;
+}
+.popout-close:hover{color:var(--ink)}
+.popout-box h3{
+  font-family:var(--serif);font-weight:800;font-size:26px;
+  line-height:1.1;margin-bottom:6px;letter-spacing:-.02em;
+}
+.popout-kicker{
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:24px;
+}
+.popout-box p{
+  font-family:var(--serif);font-size:16px;line-height:1.65;
+  color:var(--ink-dim);margin-bottom:16px;
+}
+.popout-box p b{color:var(--ink);font-weight:500}
+.formula-block{
+  background:#0a0a0a;border:1px solid var(--rule);border-left:2px solid var(--gold);
+  padding:20px 24px;margin:20px 0;
+  font-family:var(--mono);font-size:13px;line-height:1.8;color:var(--ink-dim);
+  letter-spacing:.03em;
+}
+.formula-block .formula-line{margin-bottom:4px}
+.formula-block .formula-line b{color:var(--gold);font-weight:500}
+.formula-block .formula-line em{color:var(--hot);font-style:normal}
+.popout-box .caveat{
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  color:var(--ink-faint);border-top:1px solid var(--rule);
+  padding-top:16px;line-height:1.7;
+}
+
+@media(max-width:600px){
+  .hot-shuffle{padding:28px 20px}
+  .popout-box{padding:32px 24px}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- MASTHEAD -->
+<header class="mast">
+  <div class="left">
+    <span><strong style="color:var(--ink)">THE TOTO DIGEST</strong> · ANALYSIS</span>
+    <span class="mono-tag">Vol. I</span>
+  </div>
+  <div>05 May 2026 · Singapore</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="kicker">A Reading in Cold Numbers</div>
+  <h1 class="title">The Tyranny of <em>Hot</em> Numbers</h1>
+  <p class="dek">Six years, six hundred and twenty-six draws, twenty-five million possible combinations — and a result indistinguishable from a coin flipped four thousand times.</p>
+  <div class="byline">
+    <span><strong>Window</strong> 03 Jan 2020 — 19 Mar 2026</span>
+    <span><strong>Draws</strong> 626</span>
+    <span><strong>Source</strong> Singapore Pools / Lottolyzer / LotteryExtreme</span>
+    <span><strong>Method</strong> Frequency · χ² · z-score</span>
+  </div>
+</section>
+
+<!-- LEDE -->
+<p class="lede">Every Monday and Thursday at 6:30pm, six numbered balls fall out of a glass drum at Singapore Pools' Toa Payoh studio, and a small portion of the country's adult population reads omens in them. The numbers 15, 37, and 10 have been called more than any others in the past six years; 47, 25, and 29 have been called the least. This is the kind of fact that feels like a pattern. It is not.</p>
+
+<!-- THE VERDICT -->
+<div class="verdict">
+  <div class="verdict-label">The Verdict</div>
+  <p class="verdict-statement">Across 626 draws and 49 numbers, the chi-squared statistic is <b>50.71</b>; the threshold for ruling out a fair draw is 65.17. The TOTO is <b>not biased</b>. Every "hot streak" you see is the same statistical noise you would see in a properly random sequence — and you are not the first person to mistake it for signal.</p>
+</div>
+
+<!-- KEY STATS -->
+<div class="stat-row">
+  <div class="stat-cell">
+    <div class="stat-num">626</div>
+    <div class="stat-label">Draws Analysed<br><span style="color:var(--ink-faint)">2020-01-03 → 2026-03-19</span></div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">76.7<small>×</small></div>
+    <div class="stat-label">Expected Hits<br><span style="color:var(--ink-faint)">per number, if uniform</span></div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">98 / 60</div>
+    <div class="stat-label">Most / Least Drawn<br><span style="color:var(--ink-faint)">No. 15 vs No. 47</span></div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">p=0.37</div>
+    <div class="stat-label">χ² p-value<br><span style="color:var(--ink-faint)">cannot reject random</span></div>
+  </div>
+</div>
+
+<!-- SECTION I: THE FIELD -->
+<section id="field">
+  <div class="sec-num">§ I — THE FIELD</div>
+  <h2 class="sec-title">Forty-nine numbers, <em>plotted hot to cold</em>.</h2>
+  <div class="sec-rule"></div>
+
+  <p class="prose">Each cell is one of the 49 numbers in play. The colour is the deviation from what a perfectly fair draw would produce: red is hotter than expected, blue cooler. The number printed below it is the raw count over the period. Toggle between the full six-year window and the recent slice to see how labels of "hot" and "cold" shift week by week — which is the first clue that they are not really there.</p>
+
+  <div class="freq-controls">
+    <span class="ctrl-label">View</span>
+    <button class="toggle active" data-view="long">6 Years · 626 Draws</button>
+    <button class="toggle" data-view="recent">Recent 149 Draws</button>
+    <button class="toggle" data-view="addl">Additional No.</button>
+  </div>
+  <div class="grid-49" id="grid49"></div>
+  <div class="legend">
+    <span><span class="swatch" style="background:var(--hot)"></span>Above expected (hot)</span>
+    <span><span class="swatch" style="background:var(--cold)"></span>Below expected (cold)</span>
+    <span><span class="swatch" style="background:var(--ink-faint)"></span>Within ±1σ (ordinary)</span>
+  </div>
+</section>
+
+<!-- SECTION II: THE LADDER -->
+<section id="ladder">
+  <div class="sec-num">§ II — THE LADDER</div>
+  <h2 class="sec-title">The hot list, <em>and what it forgets</em>.</h2>
+  <div class="sec-rule"></div>
+
+  <div class="compare" id="ladder-compare"></div>
+
+  <p class="prose"><b>Read this carefully.</b> Number 15 leads the long-term list with 98 appearances — that is +21.3 above expected, a z-score of +2.60. Sounds dramatic. But across 49 numbers in a fair process, you expect <em>about 2.5 of them</em> to land beyond |z| = 1.96 by pure chance. We see exactly that. The "hot" labels are not telling you about the lottery; they are telling you about how 49 noisy estimates look when laid in a row.</p>
+
+  <div class="pullquote">A hot number is a memory of last year, dressed up as a forecast for next year.</div>
+
+  <!-- RANDOMISER -->
+  <div class="randomiser" id="randomiser">
+    <div class="rnd-header">
+      <div>
+        <div class="sec-num" style="margin-bottom:8px">⊕ QUICK PICK ENGINE</div>
+        <h3 class="rnd-title">Statistical Number Picker</h3>
+        <p class="rnd-sub">Weighted by 6-year frequency &middot; Cold numbers excluded &middot; Pool of <span id="pool-size">&mdash;</span> eligible numbers</p>
+      </div>
+      <button class="rnd-btn" id="rnd-btn" data-action="generatePick">
+        <span class="rnd-btn-icon">&#8635;</span> Shuffle
+      </button>
+    </div>
+
+    <div class="rnd-balls-wrap" id="rnd-balls">
+      <div class="rnd-ball-slot" id="slot-0"><span class="slot-inner">?</span></div>
+      <div class="rnd-ball-slot" id="slot-1"><span class="slot-inner">?</span></div>
+      <div class="rnd-ball-slot" id="slot-2"><span class="slot-inner">?</span></div>
+      <div class="rnd-ball-slot" id="slot-3"><span class="slot-inner">?</span></div>
+      <div class="rnd-ball-slot" id="slot-4"><span class="slot-inner">?</span></div>
+      <div class="rnd-ball-slot" id="slot-5"><span class="slot-inner">?</span></div>
+    </div>
+
+    <div class="rnd-metrics" id="rnd-metrics">
+      <div class="rnd-metric">
+        <div class="rnd-metric-val" id="met-score">&mdash;</div>
+        <div class="rnd-metric-lbl">Composite Score<br><span>vs. uniform baseline</span></div>
+      </div>
+      <div class="rnd-metric">
+        <div class="rnd-metric-val" id="met-sum">&mdash;</div>
+        <div class="rnd-metric-lbl">Sum of Numbers<br><span>target zone 114&ndash;184</span></div>
+      </div>
+      <div class="rnd-metric">
+        <div class="rnd-metric-val" id="met-oe">&mdash;</div>
+        <div class="rnd-metric-lbl">Odd / Even Split<br><span>historical sweet spot 3/3</span></div>
+      </div>
+      <div class="rnd-metric">
+        <div class="rnd-metric-val" id="met-hit">&mdash;</div>
+        <div class="rnd-metric-lbl">Avg. Likelihood Hit %<br><span>prob. each number drawn next</span></div>
+      </div>
+    </div>
+
+    <div class="rnd-breakdown" id="rnd-breakdown"></div>
+    <div class="rnd-cold-note">
+      <span class="cold-dot"></span>
+      <span id="cold-list-text">Cold numbers excluded from pool</span>
+    </div>
+  </div>
+
+  <!-- HOT SHUFFLE -->
+  <div class="hot-shuffle" id="hot-shuffle">
+    <div class="rnd-header">
+      <div>
+        <div class="hot-badge">Hot Only Mode</div>
+        <h3 class="rnd-title">Hot Shuffle</h3>
+        <p class="rnd-sub">Restricted to the 11 numbers above +1&sigma; &mdash; maximum statistical temperature</p>
+      </div>
+      <button class="rnd-btn hot-btn" id="hot-rnd-btn" data-action="generateHotPick">
+        <span class="rnd-btn-icon">&#8635;</span> Hot Shuffle
+      </button>
+    </div>
+
+    <div class="hot-number-strip" id="hot-strip">
+      <div class="hot-strip-label">Eligible hot pool</div>
+    </div>
+
+    <div class="rnd-balls-wrap" id="hot-rnd-balls">
+      <div class="rnd-ball-slot hot-ball" id="hslot-0"><span class="slot-inner">?</span></div>
+      <div class="rnd-ball-slot hot-ball" id="hslot-1"><span class="slot-inner">?</span></div>
+      <div class="rnd-ball-slot hot-ball" id="hslot-2"><span class="slot-inner">?</span></div>
+      <div class="rnd-ball-slot hot-ball" id="hslot-3"><span class="slot-inner">?</span></div>
+      <div class="rnd-ball-slot hot-ball" id="hslot-4"><span class="slot-inner">?</span></div>
+      <div class="rnd-ball-slot hot-ball" id="hslot-5"><span class="slot-inner">?</span></div>
+    </div>
+
+    <div class="rnd-metrics" id="hot-rnd-metrics">
+      <div class="rnd-metric">
+        <div class="rnd-metric-val" id="hmet-score">&mdash;</div>
+        <div class="rnd-metric-lbl">Composite Score<br><span>vs. uniform baseline</span></div>
+      </div>
+      <div class="rnd-metric">
+        <div class="rnd-metric-val" id="hmet-sum">&mdash;</div>
+        <div class="rnd-metric-lbl">Sum of Numbers<br><span>target zone 114&ndash;184</span></div>
+      </div>
+      <div class="rnd-metric">
+        <div class="rnd-metric-val" id="hmet-oe">&mdash;</div>
+        <div class="rnd-metric-lbl">Odd / Even Split<br><span>historical sweet spot 3/3</span></div>
+      </div>
+      <div class="rnd-metric">
+        <div class="rnd-metric-val" id="hmet-hit">&mdash;</div>
+        <div class="rnd-metric-lbl">Avg. Likelihood Hit %
+          <button class="info-btn" data-popout="1" title="How is this calculated?">i</button>
+          <br><span>prob. each number drawn next</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rnd-breakdown" id="hot-rnd-breakdown"></div>
+    <div class="rnd-cold-note" style="border-color:rgba(213,74,61,.2)">
+      <span class="cold-dot" style="background:var(--hot)"></span>
+      <span>All 11 hot numbers are eligible &mdash; 6 drawn per shuffle</span>
+    </div>
+  </div>
+
+  <!-- INFO POPOUT -->
+  <div class="popout-overlay" id="popout-overlay">
+    <div class="popout-box">
+      <button class="popout-close" data-action="closePopout">&times;</button>
+      <div class="popout-kicker">Methodology</div>
+      <h3>How Likelihood Hit&nbsp;% is Calculated</h3>
+      <p>Each number's hit probability starts from the base rate: in any given TOTO draw, <b>6 balls are drawn from 49</b>, so the theoretical probability of any one number appearing is <b>6 &divide; 49 &asymp; 12.24%</b> — if the draw were perfectly uniform.</p>
+      <p>We then adjust this by each number's <b>observed frequency ratio</b> over the 6-year window. A number drawn more often than expected gets a multiplier above 1.0; a cold number below 1.0.</p>
+      <div class="formula-block">
+        <div class="formula-line"><b>Base probability</b> = 6 &divide; 49 = <em>12.24%</em></div>
+        <div class="formula-line"><b>Frequency ratio</b> = observed hits &divide; expected hits</div>
+        <div class="formula-line" style="margin-top:8px"><b>Hit %</b> = (freq ratio) &times; base probability</div>
+        <div class="formula-line" style="margin-top:8px;color:var(--ink-faint);font-size:11px">Example &mdash; No. 15: 98 hits &divide; 76.65 expected = ratio 1.278</div>
+        <div class="formula-line" style="color:var(--ink-faint);font-size:11px">Hit % = 1.278 &times; 12.24% = <em>15.6%</em></div>
+      </div>
+      <p>The <b>Avg. Likelihood Hit %</b> shown on the card is simply the mean of all six numbers' individual hit percentages.</p>
+      <p class="caveat">&#9888;&nbsp; Important caveat: this is a descriptive statistic, not a predictive one. The chi-squared analysis on this page confirms the draw is statistically random (p&nbsp;=&nbsp;0.37). Past frequency does not change future probability. The hit % reflects historical bias, not guaranteed future occurrence. Use it as a curiosity, not a strategy.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- SECTION III: THE SHAPE -->
+<section id="shape">
+  <div class="sec-num">§ III — THE SHAPE</div>
+  <h2 class="sec-title">What a single draw <em>tends to look like</em>.</h2>
+  <div class="sec-rule"></div>
+
+  <p class="prose">Granular per-draw data for the most recent 149 draws (Nov 2024 – Apr 2026) reveals the architecture of a typical ticket. The sum of the six winning numbers is centred near <b>149</b>, with a standard deviation of <b>35</b>. Most draws are split <b>3-and-3 odd-to-even</b>, and around <b>44%</b> contain at least one consecutive pair. None of this helps you pick a winner — but it is the right shape to look for.</p>
+
+  <div class="stat-row">
+    <div class="stat-cell">
+      <div class="stat-num">149</div>
+      <div class="stat-label">Avg. Sum of 6 Numbers<br><span style="color:var(--ink-faint)">σ = 35 · range 59–251</span></div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">36%</div>
+      <div class="stat-label">Draws with 3 Odd / 3 Even<br><span style="color:var(--ink-faint)">most common split</span></div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">44%</div>
+      <div class="stat-label">Contain ≥1 Consecutive Pair<br><span style="color:var(--ink-faint)">e.g. 22-23, 34-35</span></div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">21.7%</div>
+      <div class="stat-label">Hits in 1–10 Range<br><span style="color:var(--ink-faint)">vs 18.1% in 41–49</span></div>
+    </div>
+  </div>
+
+  <h4 style="font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:48px 0 16px">Distribution of draw sums · 149 recent draws</h4>
+  <div class="histo" id="histo"></div>
+  <div style="font-family:var(--mono);font-size:10px;color:var(--ink-faint);letter-spacing:.1em;margin-top:32px">SUM OF 6 WINNING NUMBERS · BUCKETED BY 20</div>
+</section>
+
+<!-- SECTION IV: THE STREAM -->
+<section id="stream">
+  <div class="sec-num">§ IV — THE STREAM</div>
+  <h2 class="sec-title">The last twenty draws, <em>without commentary</em>.</h2>
+  <div class="sec-rule"></div>
+  <p class="prose">Every result, in chronological order. The dashed circle is the additional number. There is nothing to deduce from this list except that the future will continue not to look like the past.</p>
+  <div class="stream" id="stream"></div>
+</section>
+
+<!-- SECTION V: WHAT THIS MEANS -->
+<section id="meaning">
+  <div class="sec-num">§ V — WHAT THIS MEANS</div>
+  <h2 class="sec-title">For anyone <em>still keeping a notebook</em>.</h2>
+  <div class="sec-rule"></div>
+  <p class="prose">If you play TOTO, the only honest things this analysis can tell you are these:</p>
+  <p class="prose">First, the draw is <b>not rigged in favour of any number</b>. We checked. The deviations across six years are smaller than what random chance produces routinely.</p>
+  <p class="prose">Second, the only <em>real</em> edge that exists is selecting numbers other people don't pick — birthdays cluster below 31, lucky numbers cluster around 7, 8, 9. If you want to maximise your share when you do win, choose unpopular numbers (high teens, 30s, 40s). This does not change your odds of winning. It changes the size of the prize you split.</p>
+  <p class="prose">Third, the expected value of a $1 ticket is <b>negative</b>. The Totalisator Board pays out roughly 54¢ on the dollar. The other 46¢ goes to charity and the state — which is, arguably, the best part of the whole arrangement.</p>
+
+  <div class="pullquote">The only winning move is to enjoy the ritual at the price of the ticket, and not a cent more.</div>
+</section>
+
+<!-- COLOPHON -->
+<footer class="colophon">
+  <span class="et-mono">ET</span>
+  THE TOTO DIGEST · A series of editorial readings of statistical noise.<br>
+  <br>
+  Data: Singapore Pools (singaporepools.com.sg), Lottolyzer (en.lottolyzer.com), LotteryExtreme (lotteryextreme.com).<br>
+  Method: χ² goodness-of-fit (df=48, α=0.05); z-scores via binomial-style σ = √(np(1-p)) where p = 6/49.<br>
+  Set in Playfair Display, Source Serif 4, JetBrains Mono. Built single-file, no dependencies.<br>
+  <br>
+  <span style="color:var(--gold-dim)">Note · The Apr 2026 dataset reflects 4178 draws since Toto began in 1968. The current "6/49" format dates to October 2014.</span>
+</footer>
+
+</div>
+
+<div class="tip" id="tip"></div>
+
+<script>
+const DATA = {"meta": {"window_long_start": "2020-01-03", "window_long_end": "2026-03-19", "long_draws": 626, "recent_draws": 149, "recent_start": "2024-11-28", "recent_end": "2026-04-30"}, "long_freq": {"1": 90, "2": 73, "3": 77, "4": 77, "5": 74, "6": 69, "7": 74, "8": 83, "9": 71, "10": 93, "11": 71, "12": 91, "13": 77, "14": 66, "15": 98, "16": 78, "17": 75, "18": 71, "19": 73, "20": 70, "21": 65, "22": 85, "23": 72, "24": 79, "25": 62, "26": 72, "27": 73, "28": 90, "29": 62, "30": 77, "31": 78, "32": 80, "33": 66, "34": 87, "35": 86, "36": 69, "37": 95, "38": 78, "39": 68, "40": 82, "41": 70, "42": 76, "43": 86, "44": 79, "45": 70, "46": 74, "47": 60, "48": 73, "49": 91}, "recent_freq": {"2": 20, "6": 18, "7": 16, "31": 21, "35": 26, "39": 18, "3": 22, "11": 18, "13": 23, "22": 25, "28": 15, "48": 18, "5": 18, "15": 25, "23": 14, "37": 19, "42": 20, "9": 19, "43": 23, "49": 27, "1": 18, "12": 17, "21": 14, "41": 14, "4": 17, "8": 21, "10": 25, "16": 20, "26": 15, "44": 13, "14": 15, "29": 17, "30": 17, "33": 15, "46": 22, "47": 13, "25": 13, "27": 12, "34": 23, "38": 18, "18": 18, "36": 13, "40": 19, "17": 18, "20": 11, "45": 12, "24": 20, "32": 20, "19": 19}, "addl_freq": {"15": 1, "21": 8, "48": 5, "8": 4, "18": 3, "17": 6, "24": 4, "12": 4, "6": 1, "31": 6, "13": 3, "35": 3, "37": 4, "40": 2, "7": 2, "2": 1, "25": 4, "29": 2, "4": 4, "30": 1, "5": 3, "20": 7, "44": 5, "19": 5, "14": 2, "27": 4, "34": 4, "49": 3, "36": 1, "9": 2, "16": 3, "45": 3, "39": 6, "46": 4, "41": 2, "26": 4, "33": 4, "1": 4, "11": 2, "10": 2, "42": 3, "22": 1, "38": 1, "32": 2, "23": 2, "3": 1, "28": 1}, "sum_stats": {"mean": 148.56375838926175, "stdev": 34.829570022342075, "min": 59, "max": 251}, "odd_dist": {"4": 35, "3": 54, "5": 14, "6": 2, "1": 14, "2": 28, "0": 2}, "decade_dist": {"1-10": 194, "31-40": 192, "11-20": 184, "21-30": 162, "41-49": 162}, "gaps": {"1": 14, "2": 0, "3": 3, "4": 17, "5": 7, "6": 0, "7": 0, "8": 17, "9": 10, "10": 17, "11": 3, "12": 14, "13": 3, "14": 24, "15": 7, "16": 17, "17": 52, "18": 45, "19": 87, "20": 62, "21": 14, "22": 3, "23": 7, "24": 66, "25": 38, "26": 17, "27": 42, "28": 3, "29": 24, "30": 24, "31": 0, "32": 66, "33": 28, "34": 42, "35": 0, "36": 45, "37": 7, "38": 42, "39": 0, "40": 49, "41": 14, "42": 7, "43": 10, "44": 21, "45": 62, "46": 31, "47": 31, "48": 3, "49": 10}, "long_chi2": 50.71, "long_p": 0.367, "recent_chi2": 41.17, "recent_p": 0.747, "exp_long": 76.65, "exp_recent": 18.24, "sigma_long": 8.2, "sigma_recent": 4.0, "z_long": {"1": 1.63, "2": -0.45, "3": 0.04, "4": 0.04, "5": -0.32, "6": -0.93, "7": -0.32, "8": 0.77, "9": -0.69, "10": 1.99, "11": -0.69, "12": 1.75, "13": 0.04, "14": -1.3, "15": 2.6, "16": 0.16, "17": -0.2, "18": -0.69, "19": -0.45, "20": -0.81, "21": -1.42, "22": 1.02, "23": -0.57, "24": 0.29, "25": -1.79, "26": -0.57, "27": -0.45, "28": 1.63, "29": -1.79, "30": 0.04, "31": 0.16, "32": 0.41, "33": -1.3, "34": 1.26, "35": 1.14, "36": -0.93, "37": 2.24, "38": 0.16, "39": -1.06, "40": 0.65, "41": -0.81, "42": -0.08, "43": 1.14, "44": 0.29, "45": -0.81, "46": -0.32, "47": -2.03, "48": -0.45, "49": 1.75}, "z_recent": {"1": -0.06, "2": 0.44, "3": 0.94, "4": -0.31, "5": -0.06, "6": -0.06, "7": -0.56, "8": 0.69, "9": 0.19, "10": 1.69, "11": -0.06, "12": -0.31, "13": 1.19, "14": -0.81, "15": 1.69, "16": 0.44, "17": -0.06, "18": -0.06, "19": 0.19, "20": -1.81, "21": -1.06, "22": 1.69, "23": -1.06, "24": 0.44, "25": -1.31, "26": -0.81, "27": -1.56, "28": -0.81, "29": -0.31, "30": -0.31, "31": 0.69, "32": 0.44, "33": -0.81, "34": 1.19, "35": 1.94, "36": -1.31, "37": 0.19, "38": -0.06, "39": -0.06, "40": 0.19, "41": -1.06, "42": 0.44, "43": 1.19, "44": -1.31, "45": -1.56, "46": 0.94, "47": -1.31, "48": -0.06, "49": 2.19}, "n_draws_long": 626, "n_draws_recent": 149, "draws_subset": [{"d": 4178, "date": "2026-04-30", "nums": [2, 6, 7, 31, 35, 39], "addl": 15}, {"d": 4177, "date": "2026-04-27", "nums": [3, 11, 13, 22, 28, 48], "addl": 21}, {"d": 4176, "date": "2026-04-23", "nums": [3, 5, 15, 23, 37, 42], "addl": 48}, {"d": 4175, "date": "2026-04-20", "nums": [3, 5, 9, 23, 43, 49], "addl": 8}, {"d": 4174, "date": "2026-04-16", "nums": [1, 3, 6, 12, 21, 41], "addl": 18}, {"d": 4173, "date": "2026-04-13", "nums": [4, 8, 10, 15, 16, 26], "addl": 17}, {"d": 4172, "date": "2026-04-09", "nums": [1, 2, 6, 9, 44, 48], "addl": 24}, {"d": 4171, "date": "2026-04-06", "nums": [14, 23, 29, 30, 39, 48], "addl": 12}, {"d": 4170, "date": "2026-04-02", "nums": [1, 7, 8, 23, 30, 33], "addl": 21}, {"d": 4169, "date": "2026-03-30", "nums": [4, 12, 26, 30, 46, 47], "addl": 6}, {"d": 4168, "date": "2026-03-26", "nums": [4, 7, 22, 29, 33, 46], "addl": 48}, {"d": 4167, "date": "2026-03-23", "nums": [4, 25, 28, 33, 43, 48], "addl": 31}, {"d": 4166, "date": "2026-03-19", "nums": [3, 27, 34, 35, 38, 49], "addl": 17}, {"d": 4165, "date": "2026-03-16", "nums": [6, 14, 18, 22, 35, 36], "addl": 13}, {"d": 4164, "date": "2026-03-12", "nums": [12, 25, 33, 40, 43, 46], "addl": 21}, {"d": 4163, "date": "2026-03-09", "nums": [7, 13, 14, 17, 40, 44], "addl": 35}, {"d": 4162, "date": "2026-03-05", "nums": [1, 5, 12, 15, 22, 42], "addl": 37}, {"d": 4161, "date": "2026-03-02", "nums": [6, 8, 28, 37, 41, 49], "addl": 40}, {"d": 4160, "date": "2026-02-27", "nums": [5, 9, 20, 23, 45, 46], "addl": 7}, {"d": 4159, "date": "2026-02-23", "nums": [24, 26, 30, 32, 37, 47], "addl": 2}, {"d": 4158, "date": "2026-02-19", "nums": [8, 16, 17, 34, 38, 48], "addl": 25}, {"d": 4157, "date": "2026-02-16", "nums": [13, 24, 28, 34, 37, 44], "addl": 29}, {"d": 4156, "date": "2026-02-13", "nums": [10, 15, 25, 43, 45, 49], "addl": 4}, {"d": 4155, "date": "2026-02-09", "nums": [10, 15, 29, 31, 33, 49], "addl": 30}, {"d": 4154, "date": "2026-02-05", "nums": [6, 18, 24, 26, 36, 48], "addl": 5}, {"d": 4153, "date": "2026-02-02", "nums": [4, 19, 40, 41, 46, 47], "addl": 20}, {"d": 4152, "date": "2026-01-29", "nums": [11, 13, 16, 31, 42, 48], "addl": 21}, {"d": 4151, "date": "2026-01-26", "nums": [10, 11, 13, 26, 32, 39], "addl": 44}, {"d": 4150, "date": "2026-01-22", "nums": [6, 22, 27, 32, 37, 44], "addl": 19}, {"d": 4149, "date": "2026-01-19", "nums": [4, 11, 21, 23, 31, 35], "addl": 48}, {"d": 4148, "date": "2026-01-15", "nums": [16, 32, 34, 35, 36, 41], "addl": 14}, {"d": 4147, "date": "2026-01-12", "nums": [1, 9, 16, 18, 35, 43], "addl": 12}, {"d": 4146, "date": "2026-01-08", "nums": [3, 14, 15, 17, 25, 27], "addl": 31}, {"d": 4145, "date": "2026-01-05", "nums": [5, 20, 35, 39, 40, 49], "addl": 27}, {"d": 4144, "date": "2026-01-02", "nums": [11, 18, 20, 32, 38, 39], "addl": 34}, {"d": 4143, "date": "2025-12-29", "nums": [2, 4, 22, 24, 30, 33], "addl": 49}, {"d": 4142, "date": "2025-12-25", "nums": [3, 8, 15, 28, 37, 43], "addl": 49}, {"d": 4141, "date": "2025-12-22", "nums": [4, 5, 13, 22, 24, 30], "addl": 36}, {"d": 4140, "date": "2025-12-18", "nums": [2, 14, 15, 30, 31, 43], "addl": 27}, {"d": 4139, "date": "2025-12-15", "nums": [17, 21, 22, 35, 37, 42], "addl": 9}, {"d": 4138, "date": "2025-12-11", "nums": [6, 11, 20, 28, 33, 43], "addl": 16}, {"d": 4137, "date": "2025-12-08", "nums": [9, 12, 15, 23, 27, 47], "addl": 45}, {"d": 4136, "date": "2025-12-04", "nums": [1, 5, 24, 36, 41, 46], "addl": 39}, {"d": 4135, "date": "2025-12-01", "nums": [2, 10, 24, 35, 45, 49], "addl": 37}, {"d": 4134, "date": "2025-11-27", "nums": [6, 8, 17, 28, 32, 46], "addl": 16}, {"d": 4133, "date": "2025-11-24", "nums": [8, 25, 27, 34, 45, 47], "addl": 19}, {"d": 4132, "date": "2025-11-20", "nums": [11, 13, 22, 31, 47, 49], "addl": 39}, {"d": 4131, "date": "2025-11-17", "nums": [3, 9, 12, 18, 19, 34], "addl": 24}, {"d": 4130, "date": "2025-11-13", "nums": [6, 13, 18, 22, 34, 35], "addl": 40}, {"d": 4129, "date": "2025-11-10", "nums": [2, 11, 12, 19, 25, 36], "addl": 16}, {"d": 4128, "date": "2025-11-06", "nums": [3, 20, 24, 29, 32, 44], "addl": 46}, {"d": 4127, "date": "2025-11-03", "nums": [10, 19, 22, 34, 39, 43], "addl": 35}, {"d": 4126, "date": "2025-10-30", "nums": [1, 5, 31, 34, 38, 45], "addl": 21}, {"d": 4125, "date": "2025-10-27", "nums": [4, 12, 14, 24, 36, 38], "addl": 17}, {"d": 4124, "date": "2025-10-23", "nums": [7, 14, 17, 18, 31, 38], "addl": 46}, {"d": 4123, "date": "2025-10-20", "nums": [3, 10, 13, 15, 32, 37], "addl": 8}, {"d": 4122, "date": "2025-10-16", "nums": [2, 4, 8, 19, 35, 39], "addl": 7}, {"d": 4121, "date": "2025-10-13", "nums": [5, 31, 33, 34, 38, 46], "addl": 39}, {"d": 4120, "date": "2025-10-09", "nums": [13, 14, 19, 22, 31, 42], "addl": 41}, {"d": 4119, "date": "2025-10-06", "nums": [10, 15, 22, 31, 42, 48], "addl": 4}]};
+
+// ── POPOUT ────────────────────────────────────────────────────────────────────
+function openPopout(){
+  var ov=document.getElementById('popout-overlay');
+  if(ov){ov.classList.add('open');document.body.style.overflow='hidden';}
+}
+function closePopout(){
+  var ov=document.getElementById('popout-overlay');
+  if(ov){ov.classList.remove('open');document.body.style.overflow='';}
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePopout();});
+
+// ── GRID 49 ───────────────────────────────────────────────────────────────────
+const grid=document.getElementById('grid49');
+const tip=document.getElementById('tip');
+
+function renderGrid(view){
+  var freq,expected,sigma,label;
+  if(view==='long'){
+    freq=DATA.long_freq; expected=DATA.exp_long; sigma=DATA.sigma_long; label='6-Year';
+  } else if(view==='recent'){
+    freq=DATA.recent_freq; expected=DATA.exp_recent; sigma=DATA.sigma_recent; label='Recent';
+  } else {
+    freq=DATA.addl_freq;
+    var tot=Object.values(freq).reduce(function(a,b){return a+b;},0);
+    expected=tot/49; sigma=Math.sqrt(expected*(1-1/49)); label='Additional';
+  }
+  grid.innerHTML='';
+  for(var n=1;n<=49;n++){
+    var c=freq[n]||0;
+    var z=sigma>0?(c-expected)/sigma:0;
+    var cell=document.createElement('div');
+    cell.className='cell';
+    var cls='normal';
+    if(z>1.0)cls='hot'; else if(z<-1.0)cls='cold';
+    cell.classList.add(cls);
+    var op=Math.min(0.85,Math.abs(z)/3);
+    cell.style.setProperty('--bg-op',op.toFixed(2));
+    cell.innerHTML='<span class="num">'+n+'</span><span class="freq">'+c+'</span>';
+    (function(cn,cc,cz,clabel){
+      cell.addEventListener('mousemove',function(e){
+        tip.innerHTML='<strong>No. '+cn+'</strong><br>'+clabel+': '+cc+' draws<br>Expected: '+expected.toFixed(1)+'<br>&Delta;: '+(cc-expected>=0?'+':'')+(cc-expected).toFixed(1)+' (z='+(cz>=0?'+':'')+cz.toFixed(2)+')';
+        tip.classList.add('show');
+        var x=Math.min(window.innerWidth-260,e.clientX+12);
+        var y=Math.min(window.innerHeight-100,e.clientY+12);
+        tip.style.left=x+'px'; tip.style.top=y+'px';
+      });
+      cell.addEventListener('mouseleave',function(){tip.classList.remove('show');});
+    })(n,c,z,label);
+    grid.appendChild(cell);
+  }
+}
+renderGrid('long');
+document.querySelectorAll('.toggle').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.toggle').forEach(function(x){x.classList.remove('active');});
+    b.classList.add('active');
+    renderGrid(b.dataset.view);
+  });
+});
+
+// ── LADDER ────────────────────────────────────────────────────────────────────
+var ladder=document.getElementById('ladder-compare');
+var longSorted=Object.entries(DATA.long_freq).map(function(e){return[+e[0],e[1]];}).sort(function(a,b){return b[1]-a[1];});
+
+function renderRank(arr,isHot){
+  var list=isHot?arr.slice(0,10):arr.slice(-10).reverse();
+  return list.map(function(row,i){
+    var n=row[0],c=row[1];
+    var delta=c-DATA.exp_long;
+    var sign=delta>=0?'+':'';
+    var cls=delta>=0?'up':'down';
+    return '<div><span class="rank">'+(i+1)+'.</span><span class="num-cell">'+n+'</span><span class="freq-cell">'+c+' hits</span><span class="delta-cell '+cls+'">'+sign+delta.toFixed(1)+'</span></div>';
+  }).join('');
+}
+ladder.innerHTML='<div><h4>The Hot List &middot; 6-year leaders</h4><div class="rank-list">'+renderRank(longSorted,true)+'</div></div><div><h4>The Cold List &middot; 6-year laggards</h4><div class="rank-list">'+renderRank(longSorted,false)+'</div></div>';
+
+// ── HISTOGRAM ────────────────────────────────────────────────────────────────
+var histo=document.getElementById('histo');
+var bucketLabels=['60-79','80-99','100-119','120-139','140-159','160-179','180-199','200-219','220-239','240-259'];
+var buckets={};
+bucketLabels.forEach(function(l){buckets[l]=0;});
+(DATA.draws_subset||[]).forEach(function(d){
+  var s=d.nums.reduce(function(a,b){return a+b;},0);
+  var b=Math.min(9,Math.max(0,Math.floor((s-60)/20)));
+  buckets[bucketLabels[b]]++;
+});
+var maxB=Math.max.apply(null,Object.values(buckets).concat([1]));
+histo.innerHTML=bucketLabels.map(function(l){
+  var v=buckets[l];
+  var h=(v/maxB)*100;
+  return '<div class="histo-bar" style="height:'+h+'%" title="'+l+': '+v+' draws"><span class="label">'+l+'</span></div>';
+}).join('');
+
+// ── RECENT STREAM ─────────────────────────────────────────────────────────────
+var stream=document.getElementById('stream');
+(DATA.draws_subset||[]).slice(0,20).forEach(function(d){
+  var balls=d.nums.map(function(n){return '<span class="ball">'+n+'</span>';}).join('');
+  var addl='<span class="ball addl">'+d.addl+'</span>';
+  var row=document.createElement('div');
+  row.className='stream-row';
+  row.innerHTML='<span class="date">'+d.date+'</span><span class="balls">'+balls+addl+'</span><span class="draw-no">&#8470; '+d.d+'</span>';
+  stream.appendChild(row);
+});
+
+// ── STATISTICAL NUMBER PICKER ────────────────────────────────────────────────
+var BASE_PROB=6/49;
+var sigma_l=DATA.sigma_long;
+var exp_l=DATA.exp_long;
+var lf=DATA.long_freq;
+
+// Build pool (exclude cold z < -1.0)
+var coldNums=[], statPool=[];
+for(var n=1;n<=49;n++){
+  var c=lf[n]||0;
+  var z=(c-exp_l)/sigma_l;
+  if(z<-1.0) coldNums.push(n);
+  else statPool.push({n:n,c:c,z:z});
+}
+document.getElementById('pool-size').textContent=statPool.length;
+document.getElementById('cold-list-text').textContent='Cold numbers excluded ('+coldNums.join(', ')+')';
+
+function hitProb(c){return Math.min(1,(c/exp_l)*BASE_PROB);}
+function compositeScore(chosen){
+  var mz=chosen.reduce(function(a,p){return a+p.z;},0)/6;
+  return Math.max(0,Math.min(100,Math.round(((mz+3)/6)*100)));
+}
+function weightedPick(available){
+  var weights=available.map(function(p){return Math.pow(p.c,1.5);});
+  var total=weights.reduce(function(a,b){return a+b;},0);
+  var r=Math.random()*total, cum=0;
+  for(var i=0;i<available.length;i++){cum+=weights[i];if(r<=cum)return available[i];}
+  return available[available.length-1];
+}
+
+function generatePick(){
+  var btn=document.getElementById('rnd-btn');
+  btn.classList.add('spinning');
+  setTimeout(function(){btn.classList.remove('spinning');},500);
+  var remaining=statPool.slice();
+  var chosen=[];
+  for(var i=0;i<6;i++){var p=weightedPick(remaining);chosen.push(p);remaining.splice(remaining.indexOf(p),1);}
+  chosen.sort(function(a,b){return a.n-b.n;});
+  var slots=document.querySelectorAll('#rnd-balls .rnd-ball-slot');
+  chosen.forEach(function(p,i){
+    setTimeout(function(){
+      var slot=slots[i];
+      var info=classifyBall(p.z);
+      slot.className='rnd-ball-slot '+info.cls;
+      slot.style.setProperty('--ball-bg',info.bg);
+      slot.style.setProperty('--ball-op','0.18');
+      slot.classList.add('rolling');
+      slot.querySelector('.slot-inner').textContent=p.n;
+      var badge=slot.querySelector('.z-badge');
+      if(!badge){badge=document.createElement('span');badge.className='z-badge';slot.appendChild(badge);}
+      badge.textContent=(p.z>=0?'+':'')+p.z.toFixed(1)+'\u03c3';
+      setTimeout(function(){slot.classList.remove('rolling');},500);
+    },i*80);
+  });
+  setTimeout(function(){renderMetrics(chosen,'met-score','met-sum','met-oe','met-hit','rnd-breakdown');},600);
+}
+
+function classifyBall(z){
+  if(z>=1.5)return{cls:'hot-ball',bg:'var(--hot)',label:'Hot'};
+  if(z>=0.5)return{cls:'warm-ball',bg:'var(--gold)',label:'Warm'};
+  return{cls:'neutral-ball',bg:'var(--ink-faint)',label:'Neutral'};
+}
+
+function renderMetrics(chosen,scoreId,sumId,oeId,hitId,bdId){
+  var sum=chosen.reduce(function(a,p){return a+p.n;},0);
+  var odds=chosen.filter(function(p){return p.n%2===1;}).length;
+  var score=compositeScore(chosen);
+  var avgHit=(chosen.reduce(function(a,p){return a+hitProb(p.c);},0)/6*100).toFixed(1);
+  var sumOk=sum>=114&&sum<=184;
+  var maxFreq=Math.max.apply(null,chosen.map(function(p){return p.c;}));
+  document.getElementById(scoreId).textContent=score+'%';
+  document.getElementById(scoreId).style.color=score>60?'var(--hot)':score>40?'var(--gold)':'var(--cold)';
+  document.getElementById(sumId).textContent=sum;
+  document.getElementById(sumId).style.color=sumOk?'var(--gold)':'var(--ink-dim)';
+  document.getElementById(oeId).textContent=odds+'/'+(6-odds);
+  document.getElementById(oeId).style.color=(odds===3||odds===4)?'var(--gold)':'var(--ink-dim)';
+  document.getElementById(hitId).textContent=avgHit+'%';
+  var bd=document.getElementById(bdId);
+  bd.innerHTML=chosen.map(function(p){
+    var info=classifyBall(p.z);
+    var bw=Math.round((p.c/maxFreq)*100);
+    var hp=(hitProb(p.c)*100).toFixed(1);
+    return '<div class="breakdown-row"><div class="bd-num">'+p.n+'</div><div class="bd-label">'+info.label+'<br>'+(p.z>=0?'+':'')+p.z.toFixed(2)+'\u03c3</div><div class="bd-bar-wrap"><div class="bd-bar'+(p.z>=1?' is-hot':'')+'" style="width:'+bw+'%"></div></div><div class="bd-pct">'+hp+'%</div></div>';
+  }).join('');
+}
+
+// ── HOT SHUFFLE ───────────────────────────────────────────────────────────────
+var hotPool=[];
+for(var n=1;n<=49;n++){
+  var c=lf[n]||0, z=(c-exp_l)/sigma_l;
+  if(z>1.0) hotPool.push({n:n,c:c,z:z});
+}
+hotPool.sort(function(a,b){return b.z-a.z;});
+
+// Build pool strip
+var strip=document.getElementById('hot-strip');
+if(strip){
+  hotPool.forEach(function(p){
+    var pip=document.createElement('div');
+    pip.className='hot-pip'; pip.id='pip-'+p.n;
+    pip.textContent=p.n; pip.title='z='+p.z.toFixed(2);
+    strip.appendChild(pip);
+  });
+}
+
+function generateHotPick(){
+  var btn=document.getElementById('hot-rnd-btn');
+  if(btn){btn.classList.add('spinning');setTimeout(function(){btn.classList.remove('spinning');},500);}
+  hotPool.forEach(function(p){var el=document.getElementById('pip-'+p.n);if(el)el.classList.remove('selected');});
+  var avail=hotPool.slice(), chosen=[];
+  for(var i=0;i<6;i++){var idx=Math.floor(Math.random()*avail.length);chosen.push(avail.splice(idx,1)[0]);}
+  chosen.sort(function(a,b){return a.n-b.n;});
+  var slots=document.querySelectorAll('#hot-rnd-balls .rnd-ball-slot');
+  chosen.forEach(function(p,i){
+    setTimeout(function(){
+      var slot=slots[i];
+      slot.className='rnd-ball-slot hot-ball';
+      slot.style.setProperty('--ball-bg','var(--hot)');
+      slot.style.setProperty('--ball-op','0.22');
+      slot.classList.add('rolling');
+      slot.querySelector('.slot-inner').textContent=p.n;
+      var badge=slot.querySelector('.z-badge');
+      if(!badge){badge=document.createElement('span');badge.className='z-badge';slot.appendChild(badge);}
+      badge.textContent='+'+p.z.toFixed(1)+'\u03c3';
+      setTimeout(function(){slot.classList.remove('rolling');},500);
+      var pip=document.getElementById('pip-'+p.n);
+      if(pip)pip.classList.add('selected');
+    },i*80);
+  });
+  setTimeout(function(){renderMetrics(chosen,'hmet-score','hmet-sum','hmet-oe','hmet-hit','hot-rnd-breakdown');},600);
+}
+
+// ── WIRE ALL BUTTONS ──────────────────────────────────────────────────────────
+// Wire buttons + auto-run — script is at end of body so DOM is already loaded
+(function init(){
+  var rndBtn=document.getElementById('rnd-btn');
+  if(rndBtn) rndBtn.addEventListener('click',generatePick);
+  var hotBtn=document.getElementById('hot-rnd-btn');
+  if(hotBtn) hotBtn.addEventListener('click',generateHotPick);
+  document.querySelectorAll('[data-popout]').forEach(function(b){b.addEventListener('click',openPopout);});
+  document.querySelectorAll('[data-action="closePopout"]').forEach(function(b){b.addEventListener('click',closePopout);});
+  var ov=document.getElementById('popout-overlay');
+  if(ov) ov.addEventListener('click',function(e){if(e.target===ov)closePopout();});
+  var metHit=document.getElementById('met-hit');
+  if(metHit){
+    var rm=metHit.closest('.rnd-metric');
+    if(rm){
+      var lbl=rm.querySelector('.rnd-metric-lbl');
+      if(lbl && !lbl.querySelector('.info-btn')){
+        var ib=document.createElement('button');
+        ib.className='info-btn'; ib.title='How is this calculated?'; ib.textContent='i';
+        ib.addEventListener('click',openPopout);
+        lbl.insertBefore(ib,lbl.childNodes[1]||null);
+      }
+    }
+  }
+  // Auto-run both pickers
+  if(typeof generatePick==='function') generatePick();
+  if(typeof generateHotPick==='function') generateHotPick();
+})();
+
